@@ -12,22 +12,14 @@ class App extends Component {
     showPasswords: false,
   }
 
-  onChangeWebsite = event => {
-    this.setState({website: event.target.value})
-  }
-
-  onChangeUsername = event => {
-    this.setState({username: event.target.value})
-  }
-
-  onChangePassword = event => {
-    this.setState({password: event.target.value})
-  }
-
   onAddPassword = event => {
     event.preventDefault()
 
     const {website, username, password} = this.state
+
+    if (website === '' || username === '' || password === '') {
+      return
+    }
 
     const newPassword = {
       id: uuidv4(),
@@ -47,18 +39,7 @@ class App extends Component {
   onDeletePassword = id => {
     const {passwordsList} = this.state
     const updatedList = passwordsList.filter(each => each.id !== id)
-
     this.setState({passwordsList: updatedList})
-  }
-
-  onChangeSearch = event => {
-    this.setState({searchInput: event.target.value})
-  }
-
-  onToggleShowPasswords = () => {
-    this.setState(prevState => ({
-      showPasswords: !prevState.showPasswords,
-    }))
   }
 
   render() {
@@ -77,82 +58,146 @@ class App extends Component {
 
     return (
       <div className="bg-container">
-        <div className="logo-container">
-          <h1>
-            <span>Password</span> Manager
-          </h1>
-        </div>
+        {/* LOGO */}
+        <img
+          src="https://assets.ccbp.in/frontend/react-js/password-manager-logo-img.png"
+          alt="app logo"
+          className="app-logo"
+        />
 
-        <div className="cols-container">
-          <div className="add-password-container">
-            <form className="form-container" onSubmit={this.onAddPassword}>
-              <h1>Add New Password</h1>
+        <div className="top-container">
+          {/* FORM */}
+          <form className="form-container" onSubmit={this.onAddPassword}>
+            <h1>Add New Password</h1>
 
+            <div className="input-container">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/password-manager-website-img.png"
+                alt="website"
+              />
               <input
                 type="text"
                 placeholder="Enter Website"
                 value={website}
-                onChange={this.onChangeWebsite}
+                onChange={e => this.setState({website: e.target.value})}
               />
+            </div>
 
+            <div className="input-container">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/password-manager-username-img.png"
+                alt="username"
+              />
               <input
                 type="text"
                 placeholder="Enter Username"
                 value={username}
-                onChange={this.onChangeUsername}
+                onChange={e => this.setState({username: e.target.value})}
               />
+            </div>
 
+            <div className="input-container">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/password-manager-password-img.png"
+                alt="password"
+              />
               <input
                 type="password"
                 placeholder="Enter Password"
                 value={password}
-                onChange={this.onChangePassword}
+                onChange={e => this.setState({password: e.target.value})}
               />
+            </div>
 
-              <button type="submit">Add</button>
-            </form>
-          </div>
+            <button type="submit">Add</button>
+          </form>
 
-          <div className="passwords-container">
-            <div>
-              <h1>
-                Your Passwords <span>{filteredPasswords.length}</span>
-              </h1>
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/password-manager-lg-img.png"
+            alt="password manager"
+            className="manager-image"
+          />
+        </div>
 
+        {/* BOTTOM SECTION */}
+        <div className="bottom-container">
+          <div className="header">
+            <h1>
+              Your Passwords
+              <span className="count">{filteredPasswords.length}</span>
+            </h1>
+
+            <div className="search-container">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/password-manager-search-img.png"
+                alt="search"
+              />
               <input
-                type="text"
+                type="search"
                 placeholder="Search"
                 value={searchInput}
-                onChange={this.onChangeSearch}
+                onChange={e => this.setState({searchInput: e.target.value})}
               />
             </div>
+          </div>
 
-            <hr />
+          <hr />
 
-            <div>
-              <input
-                type="checkbox"
-                checked={showPasswords}
-                onChange={this.onToggleShowPasswords}
+          <div className="checkbox-container">
+            <input
+              type="checkbox"
+              checked={showPasswords}
+              onChange={() =>
+                this.setState(prev => ({
+                  showPasswords: !prev.showPasswords,
+                }))
+              }
+            />
+            <p>Show Passwords</p>
+          </div>
+
+          {/* PASSWORD LIST */}
+          {filteredPasswords.length === 0 ? (
+            <div className="empty-view">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/no-passwords-img.png"
+                alt="no passwords"
               />
-              <p>Show Passwords</p>
+              <p>No Passwords</p>
             </div>
-
-            <ul>
+          ) : (
+            <ul className="password-list">
               {filteredPasswords.map(each => (
-                <li key={each.id}>
-                  <p>{each.website}</p>
-                  <p>{each.username}</p>
+                <li key={each.id} className="password-item">
+                  <div className="initial">{each.website[0].toUpperCase()}</div>
 
-                  {showPasswords ? <p>{each.password}</p> : <p>••••••</p>}
+                  <div>
+                    <p>{each.website}</p>
+                    <p>{each.username}</p>
 
-                  <button onClick={() => this.onDeletePassword(each.id)}>
-                    Delete
+                    {showPasswords ? (
+                      <p>{each.password}</p>
+                    ) : (
+                      <img
+                        src="https://assets.ccbp.in/frontend/react-js/password-manager-stars-img.png"
+                        alt="stars"
+                      />
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => this.onDeletePassword(each.id)}
+                  >
+                    <img
+                      src="https://assets.ccbp.in/frontend/react-js/password-manager-delete-img.png"
+                      alt="delete"
+                    />
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
+          )}
         </div>
       </div>
     )
