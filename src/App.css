@@ -1,12 +1,230 @@
 * {
   box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #9ba9eb, #c3caea);
+  padding: 40px;
+}
+
+/* Logo */
+.app-logo {
+  width: 180px;
+  margin-bottom: 30px;
+}
+
+/* Top Section */
+.top-container {
+  background-color: #5763a5;
+  padding: 30px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.form-container {
+  background-color: #454f84;
+  padding: 30px;
+  border-radius: 8px;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container h1 {
+  color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  background-color: #f8fafc;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.input-container img {
+  width: 20px;
+  margin: 0 10px;
+}
+
+.input-container input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  width: 100%;
+  background: transparent;
+}
+
+button {
+  align-self: flex-end;
+  background-color: #0b69ff;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Right Image */
+.manager-image {
+  width: 350px;
+}
+
+/* Bottom Section */
+.bottom-container {
+  background-color: #5763a5;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.count {
+  background-color: #f8fafc;
+  color: #5763a5;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+/* Search */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #f8fafc;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+.search-container img {
+  width: 18px;
+  margin-right: 8px;
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/* Checkbox */
+.checkbox-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+/* Password List */
+.password-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.password-item {
+  background-color: transparent;
+  border: 1px solid #b6c3ca;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 10px;
+  width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+/* Initial Circle */
+.initial {
+  background-color: #f59e0b;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.text-container {
+  display: flex;
+}
+
+.password-item img {
+  width: 80px;
+}
+
+.password-item button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  align-self: center;
+}
+
+.password-item button img {
+  width: 20px;
+}
+
+/* Empty View */
+.empty-view {
+  text-align: center;
+  color: #ffffff;
+  margin-top: 30px;
+}
+
+.empty-view img {
+  width: 250px;
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .top-container {
+    flex-direction: column;
+  }
+
+  .form-container {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .manager-image {
+    width: 250px;
+  }
+  .password-item {
+    width: 100%;
+  }
 }

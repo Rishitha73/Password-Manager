@@ -169,22 +169,25 @@ class App extends Component {
             <ul className="password-list">
               {filteredPasswords.map(each => (
                 <li key={each.id} className="password-item">
-                  <div className="initial">{each.website[0].toUpperCase()}</div>
+                  <div className="text-container">
+                    <div className="initial">
+                      {each.website[0].toUpperCase()}
+                    </div>
 
-                  <div>
-                    <p>{each.website}</p>
-                    <p>{each.username}</p>
+                    <div>
+                      <p>{each.website}</p>
+                      <p>{each.username}</p>
 
-                    {showPasswords ? (
-                      <p>{each.password}</p>
-                    ) : (
-                      <img
-                        src="https://assets.ccbp.in/frontend/react-js/password-manager-stars-img.png"
-                        alt="stars"
-                      />
-                    )}
+                      {showPasswords ? (
+                        <p>{each.password}</p>
+                      ) : (
+                        <img
+                          src="https://assets.ccbp.in/frontend/react-js/password-manager-stars-img.png"
+                          alt="stars"
+                        />
+                      )}
+                    </div>
                   </div>
-
                   <button
                     type="button"
                     onClick={() => this.onDeletePassword(each.id)}
