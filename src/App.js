@@ -122,11 +122,10 @@ class App extends Component {
         {/* BOTTOM SECTION */}
         <div className="bottom-container">
           <div className="header">
-            <h1>
-              Your Passwords
-              <span className="count">{filteredPasswords.length}</span>
-            </h1>
-
+            <div className="count-container">
+              <h1>Your Passwords</h1>
+              <p className="count">{filteredPasswords.length}</p>
+            </div>
             <div className="search-container">
               <img
                 src="https://assets.ccbp.in/frontend/react-js/password-manager-search-img.png"
@@ -145,6 +144,7 @@ class App extends Component {
 
           <div className="checkbox-container">
             <input
+              id="checkbox"
               type="checkbox"
               checked={showPasswords}
               onChange={() =>
@@ -153,7 +153,7 @@ class App extends Component {
                 }))
               }
             />
-            <p>Show Passwords</p>
+            <label htmlFor="checkbox">Show Passwords</label>
           </div>
 
           {/* PASSWORD LIST */}
@@ -191,6 +191,7 @@ class App extends Component {
                   <button
                     type="button"
                     onClick={() => this.onDeletePassword(each.id)}
+                    data-testid="delete"
                   >
                     <img
                       src="https://assets.ccbp.in/frontend/react-js/password-manager-delete-img.png"

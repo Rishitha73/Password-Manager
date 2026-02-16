@@ -1,19 +1,21 @@
 🔐 Password Manager
 
+Demo Link : https://passwordMana974.ccbp.tech
+
 A simple Password Manager built using React.
 Users can add, search, delete, and toggle visibility of saved passwords.
 
 🚀 Features
 
-Add new passwords
+--Add new passwords
 
-Delete passwords
+--Delete passwords
 
-Search functionality
+--Search functionality
 
-Show / Hide passwords
+--Show / Hide passwords
 
-Dynamic password count
+--Dynamic password count
 
 🛠 Tech Stack
 
